@@ -1,0 +1,62 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/gen2"))()
+
+local window = Rayfield:CreateWindow({ 
+    Name = "Your Prison Life Hub", 
+    Subtitle = "By Inky", 
+    Theme = "amethyst", 
+    Configuration = { 
+        AutoSave = true, 
+        AutoLoad = true, 
+        FileName = "Your Prison Life Hub" 
+    } 
+})
+
+local homeTab = window:CreateTab({ Name = "Home", Icon = 93364949241311 })
+
+homeTab:CreateSection({ Name = "Featured" })
+
+homeTab:CreateButton({ Name = "Infinite Yield", Callback = function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/edgeiy/infiniteyield/master/source"))() 
+end })
+
+homeTab:CreateButton({ Name = "Nameless Admin", Callback = function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Nameless-Admin/main/Source.lua"))() 
+end })
+
+homeTab:CreateButton({ Name = "Dex Explorer", Callback = function() 
+    loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))() 
+end })
+
+homeTab:CreateButton({ Name = "Remote Spy", Callback = function() 
+    loadstring(game:HttpGet("https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua"))() 
+end })
+
+homeTab:CreateSlider({ 
+    Name = "Walkspeed", 
+    Range = { 20, 150 }, 
+    Increment = 1, 
+    CurrentValue = 16, 
+    Suffix = " studs", 
+    Callback = function(Value) 
+        local player = game:GetService("Players").LocalPlayer 
+        if player and player.Character and player.Character:FindFirstChildOfClass("Humanoid") then 
+            player.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = Value 
+        end 
+    end 
+})
+
+local nlzzprohubTab = window:CreateTab({ Name = "Nlzzpro Hub", Icon = 93364949241311 })
+
+nlzzprohubTab:CreateSection({ Name = "Script" })
+
+nlzzprohubTab:CreateButton({ Name = "Nlzzpro Hub", Callback = function() 
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/nlzzpro/rscripts/refs/heads/main/prisonlife'))()
+end })
+
+local syntaxTab = window:CreateTab({ Name = "Syntax Hub", Icon = 93364949241311 })
+
+syntaxTab:CreateSection({ Name = "Script" })
+
+syntaxTab:CreateButton({ Name = "Syntax Hub", Callback = function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/mv0m/syntax/refs/heads/main/syntax.luau"))()
+end })
